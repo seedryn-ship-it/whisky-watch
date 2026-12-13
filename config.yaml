@@ -588,7 +588,7 @@ storage:
   state_path: data/state.json
   heartbeat_hours: 6        # 가격 변동이 없어도 이 간격으로 1건 기록 (git 커밋 최소화)
   change_pct: 0.5
-  retention_days: 365
+  retention_days: 200        # 기준가는 최근 180일(baseline_days)만 쓰므로 그보다 조금 길게
 
 http:
   timeout: 25

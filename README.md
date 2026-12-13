@@ -129,6 +129,6 @@ whiskywatch/
   fetchers.py    requests / Playwright, robots.txt, 봇 차단 감지
   notify.py      텔레그램 / 콘솔
 config.yaml      키워드, 샵, 임계값, 세율
-data/            history.jsonl, state.json (Actions 가 자동 커밋)
+data/            history/YYYY-MM.jsonl(월별 가격 이력), state.json (Actions 가 자동 커밋)
 tests/           pytest (100개)
 ```

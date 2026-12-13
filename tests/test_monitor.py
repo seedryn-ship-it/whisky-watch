@@ -62,6 +62,11 @@ def make_cfg(tmp_path, **alert):
     )
 
 
+def history_lines(cfg):
+    d = Path(cfg.storage.history_path).with_suffix("")
+    return [ln for f in sorted(d.glob("*.jsonl")) for ln in f.read_text().splitlines()]
+
+
 def seed_history(cfg, title, landed_values, shop="other", days=None):
     a = analyze(title, watchlist=cfg.watchlist, allowed_volumes_ml=cfg.allowed_volumes_ml)
     h = History(cfg.storage.history_path)
@@ -196,10 +201,10 @@ def test_family_key_fallback_when_year_specific_history_is_thin(tmp_path):
 def test_dry_run_writes_nothing(tmp_path):
     cfg = make_cfg(tmp_path)
     seed_history(cfg, "Springbank 10 Year Old Local Barley 2026 Release 70cl", [520_000] * 4)
-    before = Path(cfg.storage.history_path).read_text()
+    before = history_lines(cfg)
     s, n, history, state = run(cfg, LISTING, dry=True)
     assert s.alerts_sent == 1  # 미리보기는 나오지만
-    assert Path(cfg.storage.history_path).read_text() == before
+    assert history_lines(cfg) == before
     assert not Path(cfg.storage.state_path).exists() and not state.alerts
 
 
@@ -233,9 +238,9 @@ def test_price_sanity_filters_shipping_lines_misparsed_as_price(tmp_path):
 def test_history_is_json_lines_and_compact(tmp_path):
     cfg = make_cfg(tmp_path)
     run(cfg, LISTING)
-    n_first = len(Path(cfg.storage.history_path).read_text().splitlines())
+    n_first = len(history_lines(cfg))
     run(cfg, LISTING)  # 가격 변동/하트비트 없음 -> 추가 기록 없음
-    lines = Path(cfg.storage.history_path).read_text().splitlines()
+    lines = history_lines(cfg)
     assert len(lines) == n_first
     row = json.loads(lines[0])
     assert {"t", "shop", "url", "key", "fam", "landed"} <= set(row)

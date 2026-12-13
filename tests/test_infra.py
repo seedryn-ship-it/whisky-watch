@@ -36,8 +36,30 @@ def test_save_prunes_old_rows_and_is_noop_without_changes(tmp_path):
     h.record(row(NOW - 400 * DAY, 1), heartbeat_hours=0, change_pct=0)
     h.record(row(NOW, 2, url="u2"), heartbeat_hours=0, change_pct=0)
     assert h.save(365, NOW)
-    assert len(p.read_text().splitlines()) == 1
+    files = list((tmp_path / "h").glob("*.jsonl"))
+    assert sum(len(f.read_text().splitlines()) for f in files) == 1
     assert not History(p).save(365, NOW)
+
+
+def test_save_compacts_to_daily_min_splits_by_month_and_migrates_legacy_file(tmp_path):
+    import json
+
+    p = tmp_path / "h.jsonl"
+    # 예전 단일 파일: 같은 날 3번 관측 + 다른 달 1번
+    legacy = [row(NOW - 3 * 3600, 300), row(NOW - 2 * 3600, 200), row(NOW - 3600, 250), row(NOW - 40 * DAY, 500)]
+    p.write_text("".join(json.dumps(r) + "\n" for r in legacy))
+    h = History(p)
+    assert len(h.rows) == 4
+    assert h.save(365, NOW)
+    assert not p.exists()  # 예전 파일은 지워짐
+    files = sorted((tmp_path / "h").glob("*.jsonl"))
+    assert len(files) == 2  # 월별 파일
+    h2 = History(p)
+    # 그날 최저(200) + 마지막 관측(250) + 다른 달(500)
+    assert sorted(r["landed"] for r in h2.rows) == [200, 250, 500]
+    assert sorted(h2.build_index(NOW, 180)["k"]) == [200, 500]
+    # 마지막 관측 기준 하트비트 판단이 유지됨
+    assert not h2.record(row(NOW, 250), heartbeat_hours=6, change_pct=0.5)
 
 
 def test_baseline_median_uses_daily_min_and_key_fallback(tmp_path):

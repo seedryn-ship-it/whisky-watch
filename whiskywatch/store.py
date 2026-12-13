@@ -22,13 +22,25 @@ def _day(ts: float) -> str:
 
 
 class History:
+    """가격 이력.
+
+    GitHub 는 100MB 가 넘는 파일의 push 를 거부하므로, 이력을 한 파일에 계속 쌓지 않고
+    ``data/history/YYYY-MM.jsonl`` 처럼 월별 파일로 나눠 저장합니다. 저장할 때 (샵·상품·일) 단위
+    최저가 1건과 상품별 마지막 관측 1건만 남기고 나머지는 지웁니다(기준가 계산에는 일별 최저가만 쓰임).
+    예전 단일 파일(``data/history.jsonl``)이 있으면 읽어 들인 뒤 월별 파일로 옮기고 지웁니다.
+    """
+
     def __init__(self, path: str | Path):
-        self.path = Path(path)
+        self.path = Path(path)  # 예전 단일 파일 경로(있으면 읽고, 저장 시 삭제)
+        self.dir = self.path.parent / self.path.stem  # 월별 파일 폴더: data/history/
         self.rows: list[dict] = []
         self._last: dict[str, dict] = {}  # "shop|url" -> 마지막 행
         self._new: list[dict] = []
-        if self.path.exists():
-            for line in self.path.read_text(encoding="utf-8").splitlines():
+        files = sorted(self.dir.glob("*.jsonl")) if self.dir.is_dir() else []
+        if self.path.is_file():
+            files.insert(0, self.path)
+        for f in files:
+            for line in f.read_text(encoding="utf-8").splitlines():
                 line = line.strip()
                 if not line:
                     continue
@@ -37,7 +49,9 @@ class History:
                 except json.JSONDecodeError:
                     continue
                 self.rows.append(row)
-                self._last[f"{row['shop']}|{row['url']}"] = row
+        self.rows.sort(key=lambda r: r["t"])
+        for row in self.rows:
+            self._last[f"{row['shop']}|{row['url']}"] = row
 
     # --------------------------------------------------------------- write
     def record(
@@ -60,18 +74,42 @@ class History:
         self._last[k] = row
         return True
 
+    def _compact(self, rows: list[dict]) -> list[dict]:
+        """(샵·상품·일) 단위 최저가 1건 + 상품별 마지막 관측 1건만 남김."""
+        keep: dict[int, dict] = {}
+        daily: dict[tuple[str, str, str], dict] = {}
+        for r in rows:
+            slot = (r["shop"], r["url"], _day(r["t"]))
+            if slot not in daily or r["landed"] < daily[slot]["landed"]:
+                daily[slot] = r
+        for r in daily.values():
+            keep[id(r)] = r
+        for r in self._last.values():
+            keep[id(r)] = r
+        return sorted((r for r in rows if id(r) in keep), key=lambda r: r["t"])
+
     def save(self, retention_days: int, now: float | None = None) -> bool:
-        """변경이 있을 때만 파일을 다시 씀. 오래된 행은 정리. 변경 여부 반환."""
+        """변경이 있을 때만 월별 파일을 다시 씀. 오래된 행은 정리. 변경 여부 반환."""
         now = now or time.time()
         cutoff = now - retention_days * DAY
-        pruned = [r for r in self.rows if r["t"] >= cutoff]
-        changed = bool(self._new) or len(pruned) != len(self.rows)
+        pruned = self._compact([r for r in self.rows if r["t"] >= cutoff])
+        legacy = self.path.is_file()
+        changed = bool(self._new) or len(pruned) != len(self.rows) or legacy
         if not changed:
             return False
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("w", encoding="utf-8") as f:
-            for r in pruned:
-                f.write(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n")
+        months: dict[str, list[dict]] = defaultdict(list)
+        for r in pruned:
+            months[datetime.fromtimestamp(r["t"], tz=timezone.utc).strftime("%Y-%m")].append(r)
+        self.dir.mkdir(parents=True, exist_ok=True)
+        for old in self.dir.glob("*.jsonl"):
+            if old.stem not in months:
+                old.unlink()
+        for month, rows in months.items():
+            with (self.dir / f"{month}.jsonl").open("w", encoding="utf-8") as f:
+                for r in rows:
+                    f.write(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n")
+        if legacy:
+            self.path.unlink()
         self.rows = pruned
         self._new = []
         return True
