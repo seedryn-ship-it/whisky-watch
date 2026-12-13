@@ -4,6 +4,10 @@
    "landed": 255390,
    "t": 1790649394
   },
+  "dunkeld|https://www.dunkeldwhiskybox.co.uk/p/longrow-red-11-year-old-cabernet-sauvignon-casks": {
+   "landed": 724195,
+   "t": 1797158227
+  },
   "dunkeld|https://www.dunkeldwhiskybox.co.uk/p/springbank-100-proof-aged-5-years": {
    "landed": 264186,
    "t": 1790046200
@@ -15,6 +19,10 @@
   "galore|https://www.whiskygalore.co.nz/products/bunnahabhain-thompson-bros-2013-11-years-old-56-1": {
    "landed": 339219,
    "t": 1791888254
+  },
+  "galore|https://www.whiskygalore.co.nz/products/glenturret-30-years-old-2023-42-7": {
+   "landed": 5598685,
+   "t": 1797158227
   },
   "galore|https://www.whiskygalore.co.nz/products/hazelburn-sherry-wood-8-years-old-48-2": {
    "landed": 311069,
@@ -28,6 +36,10 @@
    "landed": 7948400,
    "t": 1791607356
   },
+  "hedonism|https://hedonism.co.uk/products/benromach-17-year-old-centenary": {
+   "landed": 965593,
+   "t": 1797158227
+  },
   "hedonism|https://hedonism.co.uk/products/benromach-cara-gold-2010": {
    "landed": 181143,
    "t": 1791888254
@@ -35,6 +47,10 @@
   "hedonism|https://hedonism.co.uk/products/bunnahabhain-12-year-old-cask-strength-2025-release": {
    "landed": 313433,
    "t": 1794396815
+  },
+  "hedonism|https://hedonism.co.uk/products/bunnahabhain-15-year-old-single-cask-exclusive-to-hedonism-wines-2010": {
+   "landed": 442491,
+   "t": 1797158227
   },
   "hedonism|https://hedonism.co.uk/products/bunnahabhain-17-year-old-connoisseurs-choice-gordon-and-macphail-2007": {
    "landed": 720770,
@@ -51,6 +67,10 @@
   "hedonism|https://hedonism.co.uk/products/hazelburn-21-year-old-private-sherry-cask-43-1999": {
    "landed": 3244871,
    "t": 1790683514
+  },
+  "hedonism|https://hedonism.co.uk/products/mortlach-36-year-old-connoisseurs-choice-1936": {
+   "landed": 13101332,
+   "t": 1797158227
   },
   "hedonism|https://hedonism.co.uk/products/springbank-10-year-old-local-barley-2017-release-2007": {
    "landed": 3475004,
@@ -268,6 +288,10 @@
    "landed": 461541,
    "t": 1790296896
   },
+  "rvw|https://rarevintagewhisky.nl/Kilkerran-8Y-Cask-Strength-Batch-1": {
+   "landed": 714700,
+   "t": 1797158227
+  },
   "rvw|https://rarevintagewhisky.nl/Longrow-10Y-1994-46.0": {
    "landed": 955558,
    "t": 1790251465
@@ -371,6 +395,10 @@
   "thewhiskybarrel|https://thewhiskybarrel.com/products/bunnahabhain-30-year-old-1990-artemis-1st-launch-edition": {
    "landed": 1734352,
    "t": 1791888254
+  },
+  "thewhiskybarrel|https://thewhiskybarrel.com/products/bunnahabhain-staoisha-13-year-old-2013-signatory-100-proof-edition-87": {
+   "landed": 225648,
+   "t": 1797158227
   },
   "thewhiskybarrel|https://thewhiskybarrel.com/products/clynelish-10-year-old-living-souls": {
    "landed": 255302,
@@ -516,6 +544,10 @@
    "landed": 193790,
    "t": 1793293194
   },
+  "whiskybase|https://shop.whiskybase.com/us/bunnahabhain-2005-wage-whisky-age.html": {
+   "landed": 428825,
+   "t": 1797158227
+  },
   "whiskybase|https://shop.whiskybase.com/us/clynelish-08-year-old-pst-phil-simon-thompson.html": {
    "landed": 165213,
    "t": 1793293194
@@ -523,6 +555,10 @@
   "whiskybase|https://shop.whiskybase.com/us/clynelish-14-year-old.html": {
    "landed": 190060,
    "t": 1791989874
+  },
+  "whiskybase|https://shop.whiskybase.com/us/clynelish-2016-vw-van-wees.html": {
+   "landed": 186733,
+   "t": 1797158227
   },
   "whiskybase|https://shop.whiskybase.com/us/edinburgh-festival-2008-spd-springbank-distillers.html": {
    "landed": 353159,
@@ -544,9 +580,17 @@
    "landed": 279923,
    "t": 1791814410
   },
+  "whiskybase|https://shop.whiskybase.com/us/glenfarclas-1991.html": {
+   "landed": 1415615,
+   "t": 1797158227
+  },
   "whiskybase|https://shop.whiskybase.com/us/glenfarclas-2003-165129699.html": {
    "landed": 349775,
    "t": 1793370218
+  },
+  "whiskybase|https://shop.whiskybase.com/us/glenfarclas-2016.html": {
+   "landed": 205090,
+   "t": 1797158227
   },
   "whiskybase|https://shop.whiskybase.com/us/glenturret-15-year-old-159441102.html": {
    "landed": 436731,
@@ -651,6 +695,18 @@
   "whiskybase|https://shop.whiskybase.com/us/springbank-21-year-old-whb-whiskybrokercouk.html": {
    "landed": 1973315,
    "t": 1789904058
+  },
+  "whiskyfass|https://whiskyfass.de/daftmill-12-jahre-2011-2024-winter-release-lowland-single-malt-whisky": {
+   "landed": 444601,
+   "t": 1797158227
+  },
+  "whiskyfass|https://whiskyfass.de/daftmill-12-jahre-2012-2025-summer-release-lowland-single-malt-whisky": {
+   "landed": 444601,
+   "t": 1797158227
+  },
+  "whiskyfass|https://whiskyfass.de/daftmill-12-jahre-2013-2026-summer-release-lowland-single-malt-whisky": {
+   "landed": 444601,
+   "t": 1797158227
   },
   "whiskyfass|https://whiskyfass.de/glenfarclas-vintage-2015-christmas-edition-sherry-cask-matured-single-malt-scotch-whisky": {
    "landed": 222331,
@@ -768,6 +824,10 @@
    "landed": 196410,
    "t": 1791888254
   },
+  "wio|https://whiskyinternationalonline.com/products/glenfarclas-2012-14-year-old-smws-barrelbutt-1-309-56-3": {
+   "landed": 850993,
+   "t": 1797158227
+  },
   "wio|https://whiskyinternationalonline.com/products/hazelburn-8-year-old-open-day-may-2024-52-8": {
    "landed": 305618,
    "t": 1791888254
@@ -826,19 +886,19 @@
   }
  },
  "fx": {
-  "t": 1794735593.123656,
+  "t": 1797158227.3710568,
   "table": {
-   "DKK": 6.764,
-   "EUR": 0.90481,
-   "GBP": 0.75605,
-   "KRW": 1337.13,
-   "NZD": 1.8076,
+   "DKK": 6.9086,
+   "EUR": 0.92421,
+   "GBP": 0.77177,
+   "KRW": 1325.5,
+   "NZD": 1.8544,
    "USD": 1.0
   }
  },
  "health": {
   "cadenhead": {
-   "fails": 48,
+   "fails": 49,
    "last_error": "HTTP 404: https://cadenhead.shop/distillery/glendronach/",
    "notified": true
   },
@@ -863,8 +923,8 @@
    "notified": false
   },
   "nickolls": {
-   "fails": 1,
-   "last_error": "봇 차단 페이지로 보임: https://nickollsandperks.com/producer/springbank/page/1/",
+   "fails": 2,
+   "last_error": "HTTP 403: https://nickollsandperks.com/producer/springbank/page/1/",
    "notified": false
   },
   "passionforwhisky": {
@@ -902,7 +962,8 @@
    "notified": false
   },
   "whiskyparis": {
-   "fails": 0,
+   "fails": 1,
+   "last_error": "응답은 왔지만 상품을 하나도 파싱하지 못함 (마크업 변경/차단 가능성)",
    "notified": false
   },
   "whiskyshopit": {
