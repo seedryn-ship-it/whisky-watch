@@ -64,7 +64,7 @@ class StorageConfig:
     state_path: str = "data/state.json"
     heartbeat_hours: float = 6.0  # 가격 변동이 없어도 이 간격으로 1건 기록
     change_pct: float = 0.5  # 이 이상 변하면 즉시 기록
-    retention_days: int = 365
+    retention_days: int = 200
 
 
 @dataclass
