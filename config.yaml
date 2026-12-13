@@ -256,8 +256,13 @@ shops:
   # robots.txt 에 Crawl-delay 10초가 있어 프로그램이 요청 사이를 10초 이상 띄웁니다(한 회차 약 1분).
   # !! 배송 안내 페이지에 한국이 명시되어 있지 않습니다('Rest of the World' 만 표기). 장바구니에서 한국 배송 가능 여부와 배송비를 확인하세요.
   # !! 신제품은 '가구당 최대 1병' 제한이 있는 경우가 많습니다. ship_base/ship_extra 는 추정치입니다.
+  # 2026-12-13 비활성화: 11월 중순부터 GitHub 러너에서 첫 요청부터 HTTP 403 으로 거부됨.
+  # 일반 브라우저로는 정상 접속되고 robots.txt 가 요청 간 10초 간격(Crawl-delay: 10)을 요구하는 걸 보면
+  # 샵이 봇/데이터센터 접속을 의도적으로 막는 것으로 보여 우회하지 않고 끕니다. 다시 열리면 enabled 를 지우세요.
   - id: nickolls
     name: Nickolls & Perks (UK)
+    enabled: false
+    note: "2026-12-13 부터 GitHub 서버 IP 에서 HTTP 403 으로 차단됨(사이트의 봇 차단으로 보임). 다시 열리면 enabled: true 로 바꾸세요."
     currency: GBP
     preset: woodmart
     listing_urls:
@@ -292,24 +297,16 @@ shops:
     currency: GBP
     allow_empty: true
     add_tokens: [independent]   # Cadenhead's 병은 전부 독립병입(IB)이라 공식 병과 기준가를 섞지 않는다
+    # 2026-12-13: 쇼핑몰이 cadenhead.shop -> www.cadenhead.scot 로 옮겨 가면서 예전 주소는 새 사이트로 넘어가고
+    # 카드 마크업이 바뀌어 기존 selectors 로는 0건이었습니다(10월 20일 이후 기록 없음). 새 주소로 바꾸고,
+    # selectors 대신 범용 파서(제목 링크 + 가까운 가격)를 씁니다. 글렌드로낙 페이지는 새 사이트에 없어 뺐습니다.
     listing_urls:
-      - url: "https://cadenhead.shop/distillery/springbank/page/{page}/"
-        pages: 3
-      - "https://cadenhead.shop/distillery/hazelburn-springbank-distillery/"
-      - "https://cadenhead.shop/distillery/kilkerran/"
-      # 취향 프로필 추천 증류소 중 Cadenhead's 가 현재 병입해 파는 3곳만 추가 (2026-10-11 확인;
-      # 클라이넬리시·모트락·벤로막·올드 풀트니는 지금 판매 페이지가 없어(404) 제외)
-      - "https://cadenhead.shop/distillery/glenfarclas/"
-      - "https://cadenhead.shop/distillery/bunnahabhain/"
-      - "https://cadenhead.shop/distillery/glendronach/"
-      # 글렌터렛 추가 (2026-10-18, distillery 페이지 존재 확인됨)
-      - "https://cadenhead.shop/distillery/glenturret/"
-    selectors:
-      card: "div.product.type-product"
-      link: "a.mainLink"
-      title: "h2.woocommerce-loop-product__title"
-      price: "p.price .amount"
-      sold_out: ".outofstock"
+      - "https://www.cadenhead.scot/distillery/springbank/"
+      - "https://www.cadenhead.scot/distillery/hazelburn-springbank-distillery/"
+      - "https://www.cadenhead.scot/distillery/kilkerran/"
+      - "https://www.cadenhead.scot/distillery/glenfarclas/"
+      - "https://www.cadenhead.scot/distillery/bunnahabhain/"
+      - "https://www.cadenhead.scot/distillery/glenturret/"
     strip_vat: 0
     ship_base: 46
     ship_extra: 8
@@ -480,8 +477,12 @@ shops:
     ship_extra: 6
 
   # Whisky Paris (프랑스, Shopify). 블로그의 관심 목록에 있음.
+  # 2026-12-13 비활성화: products.json 이 모든 컬렉션(collections/all 포함)에서 빈 목록만 돌려주고,
+  # 사이트 검색에서도 스프링뱅크 계열 상품이 없습니다. 판매를 재개하면 enabled 를 지우고 setup-check 로 확인하세요.
   - id: whiskyparis
     name: Whisky Paris (France)
+    enabled: false
+    note: "2026-12-13 products.json 이 빈 목록만 돌려주고 스프링뱅크 계열 재고 없음. 판매 재개 시 enabled: true 로 바꾸세요."
     currency: EUR
     type: shopify
     listing_urls:

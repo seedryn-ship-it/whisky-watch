@@ -244,7 +244,9 @@ def test_crawl_delay_from_robots_is_honored_and_capped():
 def test_shipped_config_has_nickolls_with_crawl_friendly_pages():
     cfg = load_config(ROOT / "config.yaml")
     n = next(s for s in cfg.shops if s.id == "nickolls")
-    assert n.preset == "woodmart" and n.currency == "GBP" and n.strip_vat == 0 and n.enabled
+    assert n.preset == "woodmart" and n.currency == "GBP" and n.strip_vat == 0
+    # 2026-12: GitHub 러너에서 403 으로 막혀(사이트의 봇 차단) 꺼 둠. 주소는 다시 열릴 때를 위해 남겨 둔다.
+    assert not n.enabled and "403" in n.note
     urls = [u["url"] if isinstance(u, dict) else u for u in n.listing_urls]
     assert any("/producer/springbank/page/{page}/" in u for u in urls) and any("/producer/kilkerran/" in u for u in urls)
 
@@ -298,14 +300,24 @@ def test_rvw_pagination_by_index_and_stop_at_empty_page():
     assert len(cands) == 10 and len(f.urls) == 3
 
 
-def test_cadenhead_card_price_and_class_based_stock():
-    s, c = _parse("cadenhead", "cadenhead_listing.html", "https://cadenhead.shop/distillery/springbank/")
+def test_cadenhead_moved_to_cadenhead_scot_and_uses_generic_parser():
+    # 2026-12: 쇼핑몰이 www.cadenhead.scot 로 옮겨 마크업이 바뀜 -> selectors 없이 범용 파서 사용
+    # (GitHub 러너 setup-check 에서 Springbank 29yo £625 등 가격까지 파싱되는 것 확인)
+    s = _shop("cadenhead")
+    urls = [u["url"] if isinstance(u, dict) else u for u in s.listing_urls]
+    assert urls and all(u.startswith("https://www.cadenhead.scot/distillery/") for u in urls)
+    assert not any("glendronach" in u for u in urls)  # 새 사이트에 없는 페이지
+    assert not s.selectors and not s.preset and s.allow_empty and s.enabled
+
+
+def test_cadenhead_old_site_card_selectors_still_parse_woocommerce_cards():
+    # 예전 cadenhead.shop 마크업 픽스처: WooCommerce 카드 selectors 동작(가격 천 단위, outofstock) 회귀 확인용
+    sel = {"card": "div.product.type-product", "link": "a.mainLink", "title": "h2.woocommerce-loop-product__title",
+           "price": "p.price .amount", "sold_out": ".outofstock"}
+    c = parsers.parse_listing(read("cadenhead_listing.html"), "https://cadenhead.shop/distillery/springbank/",
+                              currency="GBP", selectors=sel)
     assert [x.price for x in c] == [94.17, 1250.0, 70.83]  # "1,250.00" 천 단위
     assert [x.in_stock for x in c] == [None, False, None]  # outofstock 클래스
-    assert c[0].url == "https://www.cadenhead.shop/product/springbank-12yo-2011-55-9-abv-70cl-single-malt-whisky/"
-    a = _an(c[0].title)
-    assert a.age == 12 and a.volume_ml == 700 and a.abv == 55.9
-    assert s.allow_empty
 
 
 def test_cadenhead_empty_category_is_fine_but_other_shops_still_fail_when_empty():
@@ -313,9 +325,7 @@ def test_cadenhead_empty_category_is_fine_but_other_shops_still_fail_when_empty(
     empty = read("cadenhead_empty.html")
     assert parsers.parse_listing(empty, "https://cadenhead.shop/distillery/springbank/", currency="GBP", selectors=s.selectors) == []
     # 한 회차 전체를 돌려도 cadenhead 가 0건이라는 이유로 오류/점검 알림이 나지 않는다
-    urls = {"https://cadenhead.shop/distillery/springbank/page/1/": empty,
-            "https://cadenhead.shop/distillery/hazelburn-springbank-distillery/": empty,
-            "https://cadenhead.shop/distillery/kilkerran/": empty}
+    urls = {(u["url"] if isinstance(u, dict) else u).replace("{page}", "1"): empty for u in s.listing_urls}
     f = MapFetcher(urls)
     cfg = Config(watchlist=WL, shops=[s])
     from whiskywatch.store import History, State
@@ -375,8 +385,10 @@ def test_whiskyfass_german_volume_abv_and_thousands():
 
 def test_shipped_config_lists_the_four_manual_group_shops():
     by = {s.id: s for s in load_config(ROOT / "config.yaml").shops}
-    for sid in ("cadenhead", "dunkeld", "whiskyfass", "rvw"):
+    for sid in ("dunkeld", "whiskyfass", "rvw"):
         assert by[sid].enabled and by[sid].selectors.get("card") and by[sid].listing_urls, sid
+    assert by["cadenhead"].enabled and by["cadenhead"].listing_urls  # 새 사이트는 범용 파서 사용(selectors 없음)
+    for sid in ("cadenhead", "dunkeld", "whiskyfass", "rvw"):
         assert by[sid].strip_vat == 0 and by[sid].ship_base > 0  # 확인 전 세금은 빼지 않고(보수적) 배송비는 추정치를 둔다
     assert "/search?q=" in by["dunkeld"].listing_urls[0]
 
@@ -490,10 +502,13 @@ def test_htfw_card_is_its_own_anchor_and_title_falls_back_to_full_text():
 def test_shipped_config_lists_the_blog_sourced_shops():
     by = {s.id: s for s in load_config(ROOT / "config.yaml").shops}
     for sid, cur in [("rombo", "DKK"), ("reallygoodwhisky", "GBP"), ("thewhiskybarrel", "GBP"),
-                     ("whiskyparis", "EUR"), ("whiskysite", "EUR"),
+                     ("whiskysite", "EUR"),
                      ("htfw", "GBP"), ("zeewijck", "EUR")]:
         assert by[sid].enabled and by[sid].currency == cur, sid
         assert by[sid].listing_urls, sid
+    # Whisky Paris: 2026-12 products.json 이 빈 목록만 돌려줘서 꺼 둠(주소는 남겨 둠)
+    wp = by["whiskyparis"]
+    assert not wp.enabled and wp.currency == "EUR" and wp.type == "shopify" and wp.listing_urls
     assert by["rombo"].type == "shopify" and by["reallygoodwhisky"].type == "shopify"
     assert "다중통화" in by["reallygoodwhisky"].note and "다중통화" in by["thewhiskybarrel"].note
     # 봇 차단 문제가 계속됐던 PrestaShop 두 곳(whiskyshopit, passionforwhisky)은 목록에서 뺐습니다.
