@@ -886,7 +886,7 @@
   }
  },
  "fx": {
-  "t": 1797206204.6231802,
+  "t": 1797249487.8528657,
   "table": {
    "DKK": 6.9086,
    "EUR": 0.92421,
@@ -914,7 +914,8 @@
    "notified": false
   },
   "htfw": {
-   "fails": 0,
+   "fails": 1,
+   "last_error": "HTTP 403: https://www.htfw.com/brands/springbank",
    "notified": false
   },
   "innout": {
