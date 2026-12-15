@@ -886,13 +886,13 @@
   }
  },
  "fx": {
-  "t": 1797249487.8528657,
+  "t": 1797326952.0600734,
   "table": {
-   "DKK": 6.9086,
-   "EUR": 0.92421,
-   "GBP": 0.77177,
-   "KRW": 1325.5,
-   "NZD": 1.8544,
+   "DKK": 6.9513,
+   "EUR": 0.92989,
+   "GBP": 0.77681,
+   "KRW": 1325.38,
+   "NZD": 1.8638,
    "USD": 1.0
   }
  },
@@ -914,8 +914,7 @@
    "notified": false
   },
   "htfw": {
-   "fails": 1,
-   "last_error": "HTTP 403: https://www.htfw.com/brands/springbank",
+   "fails": 0,
    "notified": false
   },
   "innout": {
