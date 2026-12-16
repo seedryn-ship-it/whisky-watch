@@ -476,6 +476,10 @@
    "landed": 231600,
    "t": 1791888254
   },
+  "thewhiskybarrel|https://thewhiskybarrel.com/products/mortlach-26-year-old-1989-xtra-old-particular": {
+   "landed": 1410285,
+   "t": 1797435191
+  },
   "thewhiskybarrel|https://thewhiskybarrel.com/products/old-pulteney-14-year-old-2006-hart-brothers": {
    "landed": 248834,
    "t": 1791888254
@@ -523,6 +527,10 @@
   "whiskybase|https://shop.whiskybase.com/us/benromach-15-year-old-110612489.html": {
    "landed": 239380,
    "t": 1791814410
+  },
+  "whiskybase|https://shop.whiskybase.com/us/benromach-21-year-old.html": {
+   "landed": 442963,
+   "t": 1797435191
   },
   "whiskybase|https://shop.whiskybase.com/us/bunnahabhain-10-year-old-gm-gordon-macphail.html": {
    "landed": 177374,
@@ -708,6 +716,22 @@
    "landed": 444601,
    "t": 1797158227
   },
+  "whiskyfass|https://whiskyfass.de/daftmill-13-jahre-2012-2026-winter-release-1st-fill-bourbon-oloroso-px-sherry-casks-lowland-single-malt-scotch-whisky": {
+   "landed": 456862,
+   "t": 1797435191
+  },
+  "whiskyfass|https://whiskyfass.de/glendronach-allardice-18-jahre-2020-whisky-07-l": {
+   "landed": 428854,
+   "t": 1797435191
+  },
+  "whiskyfass|https://whiskyfass.de/glenfarclas-16-jahre-sherry-cask-matured-travel-retail-highland-single-malt-scotch-whisky": {
+   "landed": 249610,
+   "t": 1797435191
+  },
+  "whiskyfass|https://whiskyfass.de/glenfarclas-vintage-2014-easter-edition-2025-single-malt-whisky": {
+   "landed": 221603,
+   "t": 1797435191
+  },
   "whiskyfass|https://whiskyfass.de/glenfarclas-vintage-2015-christmas-edition-sherry-cask-matured-single-malt-scotch-whisky": {
    "landed": 222331,
    "t": 1794568723
@@ -715,6 +739,10 @@
   "whiskyfass|https://whiskyfass.de/glenfarclas-vintage-2016-christmas-anniversary-edition-sherry-cask-matured-single-malt-scotch-whisky": {
    "landed": 222331,
    "t": 1794568723
+  },
+  "whiskyfass|https://whiskyfass.de/glenfarclas-vintage-2016-easter": {
+   "landed": 221603,
+   "t": 1797435191
   },
   "whiskyfass|https://whiskyfass.de/hazelburn-10-jahre-batch-2025-campbeltown-single-malt-scotch-whisky": {
    "landed": 280471,
@@ -886,13 +914,13 @@
   }
  },
  "fx": {
-  "t": 1797395340.0589778,
+  "t": 1797435191.2372348,
   "table": {
-   "DKK": 6.9652,
-   "EUR": 0.93171,
-   "GBP": 0.7797,
-   "KRW": 1341.55,
-   "NZD": 1.8684,
+   "DKK": 6.9841,
+   "EUR": 0.93423,
+   "GBP": 0.78368,
+   "KRW": 1351.5,
+   "NZD": 1.8739,
    "USD": 1.0
   }
  },
