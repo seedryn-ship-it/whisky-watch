@@ -180,6 +180,10 @@
    "landed": 4054106,
    "t": 1791888254
   },
+  "innout|https://inn-out-shop.com/products/springbank-10-y-manzanilla-cask-strength-2026-o-dose-0-7l-55-vol-whisky": {
+   "landed": 1232604,
+   "t": 1797538222
+  },
   "innout|https://inn-out-shop.com/products/springbank-10y-2025-o-dose-0-7l-46-vol-whisky": {
    "landed": 318741,
    "t": 1790076978
@@ -914,7 +918,7 @@
   }
  },
  "fx": {
-  "t": 1797522934.4142065,
+  "t": 1797538222.9991057,
   "table": {
    "DKK": 6.9796,
    "EUR": 0.93362,
