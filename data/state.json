@@ -708,6 +708,10 @@
    "landed": 1973315,
    "t": 1789904058
   },
+  "whiskybase|https://shop.whiskybase.com/us/staoisha-2013-arc-archives-148376500.html": {
+   "landed": 245044,
+   "t": 1797625245
+  },
   "whiskyfass|https://whiskyfass.de/daftmill-12-jahre-2011-2024-winter-release-lowland-single-malt-whisky": {
    "landed": 444601,
    "t": 1797158227
@@ -918,7 +922,7 @@
   }
  },
  "fx": {
-  "t": 1797609554.1357796,
+  "t": 1797625245.4124122,
   "table": {
    "DKK": 6.9839,
    "EUR": 0.93423,
