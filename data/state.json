@@ -922,7 +922,7 @@
   }
  },
  "fx": {
-  "t": 1797625245.4124122,
+  "t": 1797637625.2421377,
   "table": {
    "DKK": 6.9839,
    "EUR": 0.93423,
@@ -976,7 +976,8 @@
    "notified": false
   },
   "rvw": {
-   "fails": 0,
+   "fails": 1,
+   "last_error": "요청 실패: https://rarevintagewhisky.nl/website/index.php?ProductCategory=32013969&Index=1 (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))",
    "notified": false
   },
   "thewhiskybarrel": {
