@@ -696,6 +696,10 @@
    "landed": 692317,
    "t": 1793813927
   },
+  "whiskybase|https://shop.whiskybase.com/us/springbank-1999-150572091.html": {
+   "landed": 3154306,
+   "t": 1797707515
+  },
   "whiskybase|https://shop.whiskybase.com/us/springbank-2007.html": {
    "landed": 915328,
    "t": 1792768507
@@ -922,7 +926,7 @@
   }
  },
  "fx": {
-  "t": 1797692793.3654394,
+  "t": 1797707515.919474,
   "table": {
    "DKK": 6.9839,
    "EUR": 0.93423,
