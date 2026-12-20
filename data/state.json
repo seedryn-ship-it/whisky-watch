@@ -860,17 +860,45 @@
    "landed": 214091,
    "t": 1790959258
   },
+  "wio|https://whiskyinternationalonline.com/products/benromach-2012-13-year-old-single-malt-whisky-cask-777-57-2": {
+   "landed": 870476,
+   "t": 1797749071
+  },
+  "wio|https://whiskyinternationalonline.com/products/bunnahabhain-coterie-2012-rum-cask-2020-release-56-9": {
+   "landed": 738519,
+   "t": 1797749071
+  },
   "wio|https://whiskyinternationalonline.com/products/clynelish-10-year-old": {
    "landed": 196410,
    "t": 1791888254
   },
+  "wio|https://whiskyinternationalonline.com/products/clynelish-1996-26-year-old-ferg-harris-px-finish-47-5": {
+   "landed": 1266346,
+   "t": 1797749071
+  },
+  "wio|https://whiskyinternationalonline.com/products/clynelish-2011-15-year-old-refill-sherry-hogshead-gm-cask-313756-54-7": {
+   "landed": 694534,
+   "t": 1797749071
+  },
+  "wio|https://whiskyinternationalonline.com/products/clynelish-distillery-exclusive-bottling-batch-02-48": {
+   "landed": 398378,
+   "t": 1797749071
+  },
+  "wio|https://whiskyinternationalonline.com/products/glenfarclas-2008-17-year-old-oloroso-hogshead-chorlton-whisky-55-2": {
+   "landed": 318404,
+   "t": 1797749071
+  },
   "wio|https://whiskyinternationalonline.com/products/glenfarclas-2012-14-year-old-smws-barrelbutt-1-309-56-3": {
-   "landed": 850993,
-   "t": 1797158227
+   "landed": 738519,
+   "t": 1797749071
   },
   "wio|https://whiskyinternationalonline.com/products/hazelburn-8-year-old-open-day-may-2024-52-8": {
    "landed": 305618,
    "t": 1791888254
+  },
+  "wio|https://whiskyinternationalonline.com/products/kilkerran-triple-distilled-2026-small-batch-single-malt-whisky-50": {
+   "landed": 431700,
+   "t": 1797749071
   },
   "wio|https://whiskyinternationalonline.com/products/springbank-10-year-old-whisky-46": {
    "landed": 374930,
@@ -885,8 +913,8 @@
    "t": 1791481190
   },
   "wio|https://whiskyinternationalonline.com/products/springbank-local-barley-2022-11-year-old-55-1": {
-   "landed": 1747416,
-   "t": 1791888254
+   "landed": 1486275,
+   "t": 1797749071
   },
   "wio|https://whiskyinternationalonline.com/products/springbank-tasting-kit-june-2025": {
    "landed": 380869,
@@ -926,7 +954,7 @@
   }
  },
  "fx": {
-  "t": 1797729189.056753,
+  "t": 1797749071.047331,
   "table": {
    "DKK": 6.9839,
    "EUR": 0.93423,
