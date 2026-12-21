@@ -954,7 +954,7 @@
   }
  },
  "fx": {
-  "t": 1797811283.0632946,
+  "t": 1797832717.596417,
   "table": {
    "DKK": 6.9839,
    "EUR": 0.93423,
@@ -982,7 +982,8 @@
    "notified": false
   },
   "htfw": {
-   "fails": 0,
+   "fails": 1,
+   "last_error": "HTTP 403: https://www.htfw.com/brands/springbank",
    "notified": false
   },
   "innout": {
@@ -1008,7 +1009,8 @@
    "notified": false
   },
   "rvw": {
-   "fails": 0,
+   "fails": 1,
+   "last_error": "요청 실패: https://rarevintagewhisky.nl/website/index.php?ProductCategory=32013969&Index=1 (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))",
    "notified": false
   },
   "thewhiskybarrel": {
