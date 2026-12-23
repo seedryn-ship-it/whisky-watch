@@ -72,6 +72,10 @@
    "landed": 13101332,
    "t": 1797158227
   },
+  "hedonism|https://hedonism.co.uk/products/springbank-10-year-old": {
+   "landed": 291327,
+   "t": 1798044986
+  },
   "hedonism|https://hedonism.co.uk/products/springbank-10-year-old-local-barley-2017-release-2007": {
    "landed": 3475004,
    "t": 1790609954
@@ -181,8 +185,8 @@
    "t": 1791888254
   },
   "innout|https://inn-out-shop.com/products/springbank-10-y-manzanilla-cask-strength-2026-o-dose-0-7l-55-vol-whisky": {
-   "landed": 1232604,
-   "t": 1797538222
+   "landed": 1152826,
+   "t": 1798044986
   },
   "innout|https://inn-out-shop.com/products/springbank-10y-2025-o-dose-0-7l-46-vol-whisky": {
    "landed": 318741,
@@ -495,6 +499,10 @@
   "thewhiskybarrel|https://thewhiskybarrel.com/products/springbank-10-year-old-2007-local-barley-nov-2017": {
    "landed": 1708553,
    "t": 1792076272
+  },
+  "thewhiskybarrel|https://thewhiskybarrel.com/products/springbank-10-year-old-2016": {
+   "landed": 1397124,
+   "t": 1798044986
   },
   "thewhiskybarrel|https://thewhiskybarrel.com/products/springbank-11-year-old-2006-local-barley-feb-2017": {
    "landed": 1708553,
@@ -954,13 +962,13 @@
   }
  },
  "fx": {
-  "t": 1798018734.9139917,
+  "t": 1798044986.2894003,
   "table": {
-   "DKK": 6.9932,
-   "EUR": 0.93545,
-   "GBP": 0.78212,
-   "KRW": 1338.88,
-   "NZD": 1.8587,
+   "DKK": 7.0009,
+   "EUR": 0.9365,
+   "GBP": 0.78357,
+   "KRW": 1338.7,
+   "NZD": 1.8608,
    "USD": 1.0
   }
  },
