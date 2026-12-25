@@ -352,6 +352,10 @@
    "landed": 1805007,
    "t": 1791481190
   },
+  "rvw|https://rarevintagewhisky.nl/Springbank-14Y-Society-Bottling-Local-Barley-1999-Sherry-57.8": {
+   "landed": 3429148,
+   "t": 1798214683
+  },
   "rvw|https://rarevintagewhisky.nl/Springbank-18Y-2017-46.0": {
    "landed": 1300872,
    "t": 1789904058
@@ -962,7 +966,7 @@
   }
  },
  "fx": {
-  "t": 1798187777.6092503,
+  "t": 1798214683.0743942,
   "table": {
    "DKK": 6.9891,
    "EUR": 0.93502,
@@ -990,8 +994,7 @@
    "notified": false
   },
   "htfw": {
-   "fails": 1,
-   "last_error": "HTTP 403: https://www.htfw.com/brands/springbank",
+   "fails": 0,
    "notified": false
   },
   "innout": {
@@ -1017,8 +1020,7 @@
    "notified": false
   },
   "rvw": {
-   "fails": 1,
-   "last_error": "요청 실패: https://rarevintagewhisky.nl/website/index.php?ProductCategory=32013969&Index=1 (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))",
+   "fails": 0,
    "notified": false
   },
   "thewhiskybarrel": {
