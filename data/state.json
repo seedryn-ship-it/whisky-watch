@@ -982,13 +982,13 @@
   }
  },
  "fx": {
-  "t": 1798534590.4372575,
+  "t": 1798563246.8531795,
   "table": {
-   "DKK": 7.0007,
-   "EUR": 0.93659,
-   "GBP": 0.78241,
-   "KRW": 1339.4,
-   "NZD": 1.8594,
+   "DKK": 7.0116,
+   "EUR": 0.93791,
+   "GBP": 0.78236,
+   "KRW": 1331.27,
+   "NZD": 1.8634,
    "USD": 1.0
   }
  },
@@ -1036,7 +1036,7 @@
    "notified": false
   },
   "rvw": {
-   "fails": 1,
+   "fails": 2,
    "last_error": "요청 실패: https://rarevintagewhisky.nl/website/index.php?ProductCategory=32013969&Index=1 (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))",
    "notified": false
   },
