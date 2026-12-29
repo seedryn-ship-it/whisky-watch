@@ -832,9 +832,21 @@
    "landed": 152308,
    "t": 1792768507
   },
+  "whiskysite|https://www.whiskysite.nl/en/clynelish-10-years-old-special-release-2023-070-lt.html": {
+   "landed": 299203,
+   "t": 1798507876
+  },
   "whiskysite|https://www.whiskysite.nl/en/clynelish-14-years-old.html": {
    "landed": 205080,
    "t": 1791814410
+  },
+  "whiskysite|https://www.whiskysite.nl/en/glenfarclas-family-casks-1989-summer-release-2022.html": {
+   "landed": 2137906,
+   "t": 1798507876
+  },
+  "whiskysite|https://www.whiskysite.nl/en/glenfarclas-family-casks-1999-summer-release-2022.html": {
+   "landed": 1151164,
+   "t": 1798507876
   },
   "whiskysite|https://www.whiskysite.nl/en/glenfarclas-family-casks-2000-summer-release-2021.html": {
    "landed": 1066507,
@@ -855,6 +867,10 @@
   "whiskysite|https://www.whiskysite.nl/en/longrow-peated.html": {
    "landed": 198040,
    "t": 1791481190
+  },
+  "whiskysite|https://www.whiskysite.nl/en/mortlach-1954-gordon-and-macphail.html": {
+   "landed": 5609778,
+   "t": 1798507876
   },
   "whiskysite|https://www.whiskysite.nl/en/springbank-30-years-old-1993-caskshare-070-ltr-494.html": {
    "landed": 5895038,
@@ -966,7 +982,7 @@
   }
  },
  "fx": {
-  "t": 1798480743.920156,
+  "t": 1798507876.730089,
   "table": {
    "DKK": 7.0007,
    "EUR": 0.93659,
@@ -994,7 +1010,7 @@
    "notified": false
   },
   "htfw": {
-   "fails": 8,
+   "fails": 9,
    "last_error": "HTTP 403: https://www.htfw.com/brands/springbank",
    "notified": false
   },
